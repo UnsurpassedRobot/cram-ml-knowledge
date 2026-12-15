@@ -1,10 +1,9 @@
 class LinearRegression:
-    def __init__(self, learn_rate, epochs, batch_size):
-        self.w - []
+    def __init__(self, learn_rate, epochs):
+        self.w = []
         self.b = 0
         self.l = learn_rate
         self.e = epochs
-        self.batch_size = batch_size
     def predict(self, X):
         predictions = []
         for i in range(len(X)):
@@ -18,4 +17,8 @@ class LinearRegression:
         self.w = [0] * len(X[0])
         for e in range(self.e):
             predictions = self.predict(X)
+            errors = []
+            for i  in range(X):
+                errors.append((predictions[i] - y[i]) * 2)
+            bSlope = sum(errors) / len(X)
             
