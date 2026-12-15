@@ -1,3 +1,5 @@
+from utilities import flip
+
 class LinearRegression:
     def __init__(self, learn_rate, epochs):
         self.w = []
@@ -21,4 +23,17 @@ class LinearRegression:
             for i  in range(X):
                 errors.append((predictions[i] - y[i]) * 2)
             bSlope = sum(errors) / len(X)
-            
+            wErrors = []
+            for i in range(len(X)):
+                wError = []
+                for w in range(len(X[0])):
+                    wError.append(errors[i] * X[i][w])
+                wErrors.append(wError)
+            wErrors = flip(wErrors)
+            wSlopes = []
+            for i in range(len(X[0])):
+                wSlope = sum(wErrors[i]) / len(X)
+                wSlopes.append(wSlope)
+            self.b -= bSlope * self.l
+            for i in range(self.w):
+                self.w[i] -= wSlopes[i] * self.l
